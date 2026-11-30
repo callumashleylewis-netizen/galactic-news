@@ -617,14 +617,67 @@
       for(let y=0;y<h;y+=2){ for(let x=w-1;x>mx;x--){ if(d[(y*w+x)*4+3]>10){ mx=x; break; } } }
       return (mx+1)/w;
     }
+    // The renderer draws every underline one pixel thick whatever the text size, so a title's
+    // underline nearly vanished in the PNG. Measure each underlined line of text on the live
+    // page, switch the renderer's own underline off in its copy, and draw ours afterwards.
+    function underlineRuns(){
+      const fr=frameEl.getBoundingClientRect(), z=(fr.width/frameEl.offsetWidth)||1;
+      const probe=document.createElement('canvas').getContext('2d');
+      const els=[], runs=[];
+      const walker=document.createTreeWalker(frameEl,NodeFilter.SHOW_TEXT);
+      for(let n=walker.nextNode(); n; n=walker.nextNode()){
+        if(!n.nodeValue.trim()) continue;
+        let dec=null;
+        for(let p=n.parentElement; p && frameEl.contains(p); p=p.parentElement){
+          if(getComputedStyle(p).textDecorationLine.includes('underline')){ dec=p; break; }
+          if(p===frameEl) break;
+        }
+        if(!dec) continue;
+        if(!els.includes(dec)) els.push(dec);
+        const cs=getComputedStyle(n.parentElement), ds=getComputedStyle(dec);
+        if(cs.visibility==='hidden') continue;
+        const size=parseFloat(cs.fontSize)||16;
+        probe.font=cs.fontStyle+' '+cs.fontWeight+' '+size+'px '+cs.fontFamily;
+        const m=probe.measureText('Hg');
+        const asc=m.fontBoundingBoxAscent||size*0.8, desc=m.fontBoundingBoxDescent||size*0.2;
+        const thick=Math.max(1,(parseFloat(ds.fontSize)||size)/14);
+        const range=document.createRange(); range.selectNodeContents(n);
+        for(const r of range.getClientRects()){
+          if(r.width<1) continue;
+          const base=r.bottom-r.height*desc/(asc+desc);
+          runs.push({x:(r.left-fr.left)/z, y:(base-fr.top)/z+thick*0.9, w:r.width/z, t:thick,
+            color:ds.textDecorationColor||cs.color});
+        }
+      }
+      const tagIndex=el=>[...frameEl.getElementsByTagName(el.tagName)].indexOf(el);
+      return {runs, marks:els.map(el=>[el.tagName,tagIndex(el)])};
+    }
+    function hideClonedUnderlines(doc,marks){
+      const frame=doc.querySelector('.frame');
+      marks.forEach(([tag,i])=>{
+        const el=frame.getElementsByTagName(tag)[i];
+        if(el) el.style.textDecoration='none';
+      });
+    }
+    function drawUnderlines(cv,runs,width){
+      const k=cv.width/width, ctx=cv.getContext('2d');
+      ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+      runs.forEach(r=>{
+        ctx.fillStyle=r.color;
+        ctx.fillRect(r.x*k, Math.round(r.y*k), r.w*k, Math.max(1,Math.round(r.t*k)));
+      });
+      ctx.restore();
+      return cv;
+    }
     function renderFrame(h2c,scale,alt){
-      const H=frameEl.offsetHeight;
+      const H=frameEl.offsetHeight, under=underlineRuns();
       const opts={backgroundColor:null, scale:scale, useCORS:true, logging:false,
         x:0, y:0, width:PAGE_WIDTH, height:H, scrollX:0, scrollY:0,
         windowWidth:Math.max(document.documentElement.clientWidth, PAGE_WIDTH+100),
-        windowHeight:Math.max(document.documentElement.clientHeight, H+100)};
+        windowHeight:Math.max(document.documentElement.clientHeight, H+100),
+        onclone:doc=>hideClonedUnderlines(doc,under.marks)};
       if(alt) opts.scale=1;
-      return h2c(frameEl,opts);
+      return h2c(frameEl,opts).then(cv=>drawUnderlines(cv,under.runs,PAGE_WIDTH));
     }
     // Always a fresh canvas: the renderer leaves its own scale on the context it hands back.
     function normalise(cv){
