@@ -746,20 +746,17 @@
     fillWeek();
   }
 
-  // The "Week of" field always opens on this week's Monday. Only a plain "Week of DD/MM" is updated,
-  // so any other wording someone typed is left alone.
+  // A page gets its "Week of" date once, when it is new and still reads 00/00. After that the date
+  // belongs to the page and is never changed here, so last week's page keeps last week's date.
   function weekLabel(){
     const d=new Date(), p=n=>String(n).padStart(2,'0');
     d.setDate(d.getDate()-((d.getDay()+6)%7));
     return 'Week of '+p(d.getDate())+'/'+p(d.getMonth()+1);
   }
   function fillWeek(){
-    const w=fixedFieldEls()[2];                                // 0 story by, 1 issue, 2 week
-    if(!w) return;
-    const now=weekLabel(), was=w.textContent.trim();
-    if(was===now || !/^Week of \d{1,2}\/\d{1,2}$/.test(was)) return;
-    w.textContent=now;
-    if(was!=='Week of 00/00') toast('Week updated to '+now.slice(8)+' (was '+was.slice(8)+'). Click the date to change it', 5000);
+    const w=fixedFieldEls()[2];                     // 0 story by, 1 issue, 2 week
+    if(!w || w.textContent.trim()!=='Week of 00/00') return;
+    w.textContent=weekLabel();
   }
 
   // Saves only live in this browser, so nudge for a draft file if there hasn't been one for a week.
