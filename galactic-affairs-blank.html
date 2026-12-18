@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05111e">
 <title>Galactic Affairs | Blank Canvas (design by hand)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +24,7 @@
       radial-gradient(1500px 1100px at 50% 46%, #071726, #03101d 68%, #01070d);
     position:relative;overflow-x:auto;
     font-family:'Saira',sans-serif;color:var(--text);
-    min-height:100vh;padding:28px 16px 60px;
+    min-height:100vh;min-height:100svh;padding:28px 16px 60px;
     display:flex;flex-direction:column;align-items:center;align-items:safe center;gap:18px;
   }
   /* A page wider than the window scrolls sideways rather than being squashed or clipped: the
@@ -51,19 +52,29 @@
     padding:7px 13px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
     cursor:pointer;transition:background .2s;
   }
-  .toolbar button:hover{background:rgba(74,216,255,.24);}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar button:hover {background:rgba(74,216,255,.24);}
+}
   .toolbar button.clean{margin-left:auto;border-color:var(--gold);color:var(--gold);background:rgba(230,185,74,.12);}
-  .toolbar button.clean:hover{background:rgba(230,185,74,.22);}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar button.clean:hover {background:rgba(230,185,74,.22);}
+}
   .toolbar .zoomctl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cyan-dim);border-radius:7px;padding:2px 6px;}
   .toolbar .zoomctl button{border:none;background:none;color:var(--cyan-bright);font-size:17px;line-height:1;padding:2px 8px;cursor:pointer;border-radius:4px;text-transform:none;letter-spacing:0;}
-  .toolbar .zoomctl button:hover{background:rgba(74,216,255,.18);}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar .zoomctl button:hover {background:rgba(74,216,255,.18);}
+}
   .toolbar .zoomctl #zoomReadout{font-family:'Chakra Petch',sans-serif;font-size:12px;min-width:44px;text-align:center;color:var(--text);}
   .toolbar .pagectl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cyan-dim);border-radius:7px;padding:2px 6px;}
   .toolbar .pagectl button{border:none;background:none;color:var(--cyan-bright);font-size:18px;line-height:1;padding:2px 9px;cursor:pointer;border-radius:4px;text-transform:none;letter-spacing:0;}
-  .toolbar .pagectl button:hover{background:rgba(74,216,255,.18);}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar .pagectl button:hover {background:rgba(74,216,255,.18);}
+}
   .toolbar .pagectl #pageReadout{font-family:'Chakra Petch',sans-serif;font-size:12px;min-width:42px;text-align:center;color:var(--text);}
   .toolbar button:disabled{opacity:.4;cursor:default;}
-  .toolbar .pagectl button:disabled:hover{background:none;}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar .pagectl button:disabled:hover {background:none;}
+}
   .toolbar .widthctl{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cyan-dim);border-radius:7px;padding:2px 10px;}
   .toolbar .widthctl .tb-label{margin:0;}
   .toolbar .widthctl #widthReadout{font-family:'Chakra Petch',sans-serif;font-size:12px;min-width:52px;text-align:center;color:var(--text);}
@@ -73,7 +84,9 @@
     font-family:'Chakra Petch',sans-serif;background:rgba(74,216,255,.16);color:var(--cyan-bright);
     border:1px solid var(--cyan-dim);border-radius:7px;padding:6px 13px;font-size:12px;
     letter-spacing:.06em;text-transform:uppercase;cursor:pointer;}
-  .reopen:hover{background:rgba(74,216,255,.30);}
+  @media (hover: hover) and (pointer: fine) {
+.reopen:hover {background:rgba(74,216,255,.30);}
+}
   .saves-panel{position:fixed;top:0;right:0;bottom:0;width:320px;max-width:88vw;z-index:60;
     background:#08182a;border-left:1px solid var(--cyan-dim);box-shadow:-8px 0 24px rgba(0,0,0,.5);
     transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;
@@ -83,7 +96,9 @@
   .sp-head h3{font-family:'Chakra Petch',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--cyan-bright);margin:0;text-shadow:0 0 8px rgba(74,216,255,.4);}
   .sp-close{background:none;border:none;color:var(--text-dim);font-size:22px;line-height:1;cursor:pointer;padding:0 4px;}
-  .sp-close:hover{color:var(--cyan-bright);}
+  @media (hover: hover) and (pointer: fine) {
+.sp-close:hover {color:var(--cyan-bright);}
+}
   .sp-list{flex:1;overflow-y:auto;padding:8px 12px 16px;}
   .sp-list .grp-label{font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
     color:var(--cyan);opacity:.8;margin:14px 2px 6px;}
@@ -94,12 +109,16 @@
   .sp-list .si-actions button{font-family:'Chakra Petch',sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;
     border:1px solid var(--cyan-dim);background:rgba(74,216,255,.1);color:var(--cyan-bright);border-radius:5px;padding:4px 7px;cursor:pointer;}
   .sp-list .si-actions button[data-act="del"]{border-color:rgba(255,120,120,.5);color:#ff9a9a;background:rgba(255,120,120,.08);}
-  .sp-list .si-actions button:hover{filter:brightness(1.3);}
+  @media (hover: hover) and (pointer: fine) {
+.sp-list .si-actions button:hover {filter:brightness(1.3);}
+}
   .sp-list .empty{color:var(--text-dim);font-size:13px;font-style:italic;padding:16px 4px;}
   .sp-foot{padding:12px 16px;border-top:1px solid var(--line);}
   .sp-foot button{width:100%;font-family:'Chakra Petch',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
     border:1px solid var(--cyan-dim);background:rgba(74,216,255,.1);color:var(--cyan-bright);border-radius:6px;padding:8px;cursor:pointer;}
-  .sp-foot button:hover{background:rgba(74,216,255,.2);}
+  @media (hover: hover) and (pointer: fine) {
+.sp-foot button:hover {background:rgba(74,216,255,.2);}
+}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:70;
     background:#0c2942;border:1px solid var(--cyan-dim);color:var(--cyan-bright);font-family:'Chakra Petch',sans-serif;
     font-size:13px;letter-spacing:.04em;padding:10px 18px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.5);
@@ -108,7 +127,9 @@
   .toast.action{pointer-events:auto;}
   .toast button{margin-left:12px;font-family:'Chakra Petch',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
     background:rgba(74,216,255,.16);color:var(--cyan-bright);border:1px solid var(--cyan-dim);border-radius:6px;padding:4px 10px;cursor:pointer;}
-  .toast button:hover{background:rgba(74,216,255,.3);}
+  @media (hover: hover) and (pointer: fine) {
+.toast button:hover {background:rgba(74,216,255,.3);}
+}
 
   .frame{
     width:var(--page-w,900px);background:var(--cyan);
@@ -152,7 +173,9 @@
     width:76px;height:14px;border-radius:7px;background:rgba(74,216,255,.22);
     border:1px solid var(--cyan-dim);cursor:ns-resize;z-index:99999;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
-  .canvas-handle:hover{background:rgba(74,216,255,.34);}
+  @media (hover: hover) and (pointer: fine) {
+.canvas-handle:hover {background:rgba(74,216,255,.34);}
+}
   .canvas-handle i{width:16px;height:2px;background:var(--cyan-bright);border-radius:1px;opacity:.85;display:block;}
   body.clean .canvas-handle{display:none;}
   /* width grip: the same idea on the right edge of the page, sat inside the frame's padding so the chamfer clip leaves it alone */
@@ -160,7 +183,9 @@
     width:14px;height:76px;border-radius:7px;background:rgba(74,216,255,.22);
     border:1px solid var(--cyan-dim);cursor:ew-resize;z-index:99999;
     display:flex;flex-direction:row;align-items:center;justify-content:center;gap:2px;}
-  .width-handle:hover{background:rgba(74,216,255,.34);}
+  @media (hover: hover) and (pointer: fine) {
+.width-handle:hover {background:rgba(74,216,255,.34);}
+}
   .width-handle i{width:2px;height:16px;background:var(--cyan-bright);border-radius:1px;opacity:.85;display:block;}
   body.clean .width-handle{display:none;}
   #guides{position:absolute;inset:0;pointer-events:none;z-index:100000;}
@@ -184,7 +209,9 @@
   .el-bar .fontctl{display:inline-flex;align-items:center;gap:1px;}
   .el-bar .fontctl button{background:none;border:none;color:var(--cyan-bright);font-size:11px;line-height:1;
     padding:0 4px;cursor:pointer;text-transform:none;letter-spacing:0;font-family:'Chakra Petch',sans-serif;}
-  .el-bar .fontctl button:hover{color:#fff;}
+  @media (hover: hover) and (pointer: fine) {
+.el-bar .fontctl button:hover {color:#fff;}
+}
   .el-bar .fontctl input{width:30px;background:rgba(5,17,30,.55);border:1px solid rgba(74,216,255,.35);
     color:var(--text);font-family:'Chakra Petch',sans-serif;font-size:10px;text-align:center;
     border-radius:3px;padding:1px 0;}
@@ -266,6 +293,14 @@
      max-width:100% lets a narrow viewport (small window, browser zoom, display scaling) squash
      the frame while the boxes stay put, and the export comes out as a thin strip of the page. */
   body.exporting .frame{position:absolute;left:0;top:0;width:var(--page-w,900px);max-width:none;margin:0;}
+
+  /* Mobile: no tap flash or font inflation, no 300 ms tap wait, controls don't select their label, and a press response where there is no hover. */
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  button,a,[role="button"],label{touch-action:manipulation;}
+  button,[role="button"]{user-select:none;-webkit-user-select:none;}
+  @media (hover: none){a:active,button:active,[role="button"]:active{opacity:.75;}}
+  /* Drag handles own the finger, so a touch drag moves the box instead of scrolling the page. */
+  .el-bar,.canvas-handle,.width-handle{touch-action:none;}
 </style>
 </head>
 <body>

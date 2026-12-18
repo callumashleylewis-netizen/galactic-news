@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05111e">
 <title>Galactic Affairs — News Templates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +22,7 @@
       radial-gradient(900px 720px at 88% 118%, rgba(230,185,74,.06), transparent 55%),
       radial-gradient(1500px 1100px at 50% 46%, #071726, #03101d 68%, #01070d);
     font-family:'Saira',sans-serif;color:var(--text);
-    min-height:100vh;padding:48px 18px;display:flex;align-items:center;justify-content:center;
+    min-height:100vh;min-height:100svh;padding:48px 18px;display:flex;align-items:center;justify-content:center;
     position:relative;overflow-x:hidden;
   }
   body::after{ /* vignette */
@@ -114,9 +115,13 @@
     content:"";position:absolute;top:0;left:-130%;width:60%;height:100%;
     background:linear-gradient(100deg,transparent,rgba(159,233,253,.12),transparent);
     transform:skewX(-18deg);transition:left .55s ease;}
-  a.card:hover::before{left:130%;}
-  a.card:hover{border-color:var(--cyan);background:linear-gradient(180deg,rgba(74,216,255,.14),rgba(74,216,255,.04));
+  @media (hover: hover) and (pointer: fine) {
+a.card:hover::before {left:130%;}
+}
+  @media (hover: hover) and (pointer: fine) {
+a.card:hover {border-color:var(--cyan);background:linear-gradient(180deg,rgba(74,216,255,.14),rgba(74,216,255,.04));
     transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 16px rgba(74,216,255,.18);}
+}
   a.card .ic{font-size:26px;margin-bottom:10px;}
   a.card h2{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:19px;letter-spacing:.05em;text-transform:uppercase;
     color:var(--cyan-bright);margin:0 0 8px;text-shadow:0 0 10px rgba(74,216,255,.4);}
@@ -124,7 +129,9 @@
   a.card .go{font-family:'Chakra Petch',sans-serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);}
   a.card.blank{background:linear-gradient(180deg,rgba(230,185,74,.09),rgba(230,185,74,.02));border-color:rgba(230,185,74,.4);}
   a.card.blank::before{background:linear-gradient(100deg,transparent,rgba(230,185,74,.14),transparent);}
-  a.card.blank:hover{border-color:var(--gold);background:linear-gradient(180deg,rgba(230,185,74,.16),rgba(230,185,74,.04));box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 16px rgba(230,185,74,.16);}
+  @media (hover: hover) and (pointer: fine) {
+a.card.blank:hover {border-color:var(--gold);background:linear-gradient(180deg,rgba(230,185,74,.16),rgba(230,185,74,.04));box-shadow:0 10px 26px rgba(0,0,0,.35),0 0 16px rgba(230,185,74,.16);}
+}
   a.card.blank h2{color:var(--gold);text-shadow:0 0 10px rgba(230,185,74,.35);}
   a.card.blank .go{color:var(--gold);}
 
@@ -171,6 +178,12 @@
     .star,.ret-spin,.scan,.dot{animation:none!important;}
     .js .reveal,.js .frame,.js .space{opacity:1!important;transform:none!important;animation:none!important;}
   }
+
+  /* Mobile: no tap flash or font inflation, no 300 ms tap wait, controls don't select their label, and a press response where there is no hover. */
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  button,a,[role="button"],label{touch-action:manipulation;}
+  button,[role="button"]{user-select:none;-webkit-user-select:none;}
+  @media (hover: none){a:active,button:active,[role="button"]:active{opacity:.75;}}
 </style>
 <script>document.documentElement.className+=' js';</script>
 </head>

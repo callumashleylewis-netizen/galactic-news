@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05111e">
 <title>Galactic Affairs — The Assembly Tribune (template)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +34,7 @@
     position:relative;overflow-x:hidden;
     font-family:'Saira',sans-serif;
     color:var(--text);
-    min-height:100vh;
+    min-height:100vh;min-height:100svh;
     padding:28px 16px 60px;
     display:flex;
     flex-direction:column;
@@ -63,11 +64,15 @@
     font-size:12px;letter-spacing:.06em;text-transform:uppercase;
     cursor:pointer;transition:background .2s;
   }
-  .toolbar button:hover{background:rgba(74,216,255,.24);}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar button:hover {background:rgba(74,216,255,.24);}
+}
   .toolbar .hint{flex:1;min-width:200px;line-height:1.5;}
   .toolbar .zoomctl{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--cyan-dim);border-radius:7px;padding:2px 6px;}
   .toolbar .zoomctl button{border:none;background:none;color:var(--cyan-bright);font-size:17px;line-height:1;padding:2px 8px;cursor:pointer;border-radius:4px;text-transform:none;letter-spacing:0;}
-  .toolbar .zoomctl button:hover{background:rgba(74,216,255,.18);}
+  @media (hover: hover) and (pointer: fine) {
+.toolbar .zoomctl button:hover {background:rgba(74,216,255,.18);}
+}
   .toolbar .zoomctl #zoomReadout{font-family:'Chakra Petch',sans-serif;font-size:12px;min-width:44px;text-align:center;color:var(--text);}
   body:not(.guides) .toolbar{display:none;}
   body:not(.guides) .reopen{display:block;}
@@ -75,7 +80,9 @@
     font-family:'Chakra Petch',sans-serif;background:rgba(74,216,255,.16);color:var(--cyan-bright);
     border:1px solid var(--cyan-dim);border-radius:7px;padding:6px 13px;font-size:12px;
     letter-spacing:.06em;text-transform:uppercase;cursor:pointer;}
-  .reopen:hover{background:rgba(74,216,255,.30);}
+  @media (hover: hover) and (pointer: fine) {
+.reopen:hover {background:rgba(74,216,255,.30);}
+}
   .saves-panel{position:fixed;top:0;right:0;bottom:0;width:320px;max-width:88vw;z-index:60;
     background:#08182a;border-left:1px solid var(--cyan-dim);box-shadow:-8px 0 24px rgba(0,0,0,.5);
     transform:translateX(100%);transition:transform .22s ease;display:flex;flex-direction:column;
@@ -86,7 +93,9 @@
   .sp-head h3{font-family:'Chakra Petch',sans-serif;font-size:15px;letter-spacing:.08em;text-transform:uppercase;
     color:var(--cyan-bright);margin:0;text-shadow:0 0 8px rgba(74,216,255,.4);}
   .sp-close{background:none;border:none;color:var(--text-dim);font-size:22px;line-height:1;cursor:pointer;padding:0 4px;}
-  .sp-close:hover{color:var(--cyan-bright);}
+  @media (hover: hover) and (pointer: fine) {
+.sp-close:hover {color:var(--cyan-bright);}
+}
   .sp-list{flex:1;overflow-y:auto;padding:8px 12px 16px;}
   .sp-list .grp-label{font-family:'Chakra Petch',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
     color:var(--cyan);opacity:.8;margin:14px 2px 6px;}
@@ -97,12 +106,16 @@
   .sp-list .si-actions button{font-family:'Chakra Petch',sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;
     border:1px solid var(--cyan-dim);background:rgba(74,216,255,.1);color:var(--cyan-bright);border-radius:5px;padding:4px 7px;cursor:pointer;}
   .sp-list .si-actions button[data-act="del"]{border-color:rgba(255,120,120,.5);color:#ff9a9a;background:rgba(255,120,120,.08);}
-  .sp-list .si-actions button:hover{filter:brightness(1.3);}
+  @media (hover: hover) and (pointer: fine) {
+.sp-list .si-actions button:hover {filter:brightness(1.3);}
+}
   .sp-list .empty{color:var(--text-dim);font-size:13px;font-style:italic;padding:16px 4px;}
   .sp-foot{padding:12px 16px;border-top:1px solid var(--line);}
   .sp-foot button{width:100%;font-family:'Chakra Petch',sans-serif;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
     border:1px solid var(--cyan-dim);background:rgba(74,216,255,.1);color:var(--cyan-bright);border-radius:6px;padding:8px;cursor:pointer;}
-  .sp-foot button:hover{background:rgba(74,216,255,.2);}
+  @media (hover: hover) and (pointer: fine) {
+.sp-foot button:hover {background:rgba(74,216,255,.2);}
+}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:70;
     background:#0c2942;border:1px solid var(--cyan-dim);color:var(--cyan-bright);font-family:'Chakra Petch',sans-serif;
     font-size:13px;letter-spacing:.04em;padding:10px 18px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.5);
@@ -213,7 +226,9 @@
     letter-spacing:.3em;text-transform:uppercase;color:var(--cyan-dim);text-align:right;line-height:1.7;}
 
   [contenteditable]{outline:none;border-radius:2px;}
-  body.guides [contenteditable]:hover{box-shadow:0 0 0 1px rgba(74,216,255,.35);}
+  @media (hover: hover) and (pointer: fine) {
+body.guides [contenteditable]:hover {box-shadow:0 0 0 1px rgba(74,216,255,.35);}
+}
   body.guides [contenteditable]:focus{box-shadow:0 0 0 1px var(--cyan);background:rgba(74,216,255,.06);}
 
   @media print{.toolbar{display:none;}}
@@ -268,6 +283,12 @@
   body.exporting [contenteditable]{caret-color:transparent;}
   body.exporting .rail .glyphs{visibility:hidden;}
   body.exporting .frame{position:absolute;left:0;top:0;width:900px;max-width:none;margin:0;}
+
+  /* Mobile: no tap flash or font inflation, no 300 ms tap wait, controls don't select their label, and a press response where there is no hover. */
+  html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  button,a,[role="button"],label{touch-action:manipulation;}
+  button,[role="button"]{user-select:none;-webkit-user-select:none;}
+  @media (hover: none){a:active,button:active,[role="button"]:active{opacity:.75;}}
 </style>
 </head>
 <body class="guides">
