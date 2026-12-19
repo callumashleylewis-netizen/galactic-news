@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05111e">
 <title>Galactic Affairs — News Templates</title>
+<meta name="description" content="News templates for the Librarians' Assembly: the weekly Galactic Affairs bulletin and a blank canvas for special editions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Saira:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -145,8 +146,8 @@ a.card.blank:hover {border-color:var(--gold);background:linear-gradient(180deg,r
 
   /* entrance reveal */
   .js .space{opacity:0;animation:fadein 1.3s ease .1s forwards;}
-  .js .frame{opacity:0;animation:fadein .85s ease forwards;}
-  .js .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
+  .js .frame{opacity:.01;animation:fadein .85s ease forwards;}
+  .js .reveal{opacity:.01;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;}
   @keyframes fadein{to{opacity:1;}}
   @keyframes rise{to{opacity:1;transform:none;}}
 
@@ -217,7 +218,7 @@ a.card.blank:hover {border-color:var(--gold);background:linear-gradient(180deg,r
     <div class="hlab brr">Librarians' Assembly</div>
   </div>
 
-  <div class="frame">
+  <main class="frame">
     <div class="inner">
       <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br brr"></span>
 
@@ -251,7 +252,7 @@ a.card.blank:hover {border-color:var(--gold);background:linear-gradient(180deg,r
         <div class="meta">Galactic News Network<br>By patience, by record, by light</div>
       </div>
     </div>
-  </div>
+  </main>
 
 <script>
   // starfield
